@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://3rb09.github.io/mahmoud-website1/sitemap.xml
