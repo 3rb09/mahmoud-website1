@@ -204,6 +204,7 @@
        شريط التقدم وإخفاء/إظهار الشريط العلوي
     ========================= */
     const navbar = document.querySelector(".navbar");
+    const floatingStack = document.querySelector(".floating-stack");
     const scrollProgress = document.getElementById("scrollProgress");
     const TOP_THRESHOLD = 60;
     const HOVER_ZONE_PX = 80;
@@ -232,6 +233,18 @@
         navbar.classList.toggle("nav-hidden", !shouldShow);
     }
 
+    function updateFabVisibility() {
+        if (!floatingStack) return;
+        const atTop = window.scrollY <= TOP_THRESHOLD;
+        const nearBottom =
+            window.scrollY + window.innerHeight >=
+            document.documentElement.scrollHeight - 90;
+        const drawerOpen = mobileDrawer && mobileDrawer.classList.contains("open");
+        const shouldShow =
+            atTop || nearBottom || mobileShowOnScrollUp || drawerOpen;
+        floatingStack.classList.toggle("fab-hidden", !shouldShow);
+    }
+
     function onScroll() {
         const scrollTop = window.scrollY;
         const docHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -253,6 +266,7 @@
             scrollProgress.style.width = ratio * 100 + "%";
         }
         updateNavbarVisibility();
+        updateFabVisibility();
     }
 
     window.addEventListener("scroll", onScroll, { passive: true });
